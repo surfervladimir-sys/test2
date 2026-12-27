@@ -1,36 +1,87 @@
 <!DOCTYPE html>
 <html lang="hy">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Python + HTML</title>
-  <style>
-    body { font-family: sans-serif; padding: 24px; background: gray; color: #fff; }
-    .card { max-width: 420px; margin: auto; padding: 20px; border-radius: 12px; background: #1e1e1e; }
-    input, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 8px; border: none; }
-    button { background: #4f46e5; color: #fff; font-weight: bold; cursor: pointer; }
-    #result { margin-top: 16px; color: #4ade80; white-space: pre-line; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Իմ երկու ծաղիկները</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Noto Serif Armenian', serif; line-height: 1.7;
+         background: #1f2147; color: #fff6ee; text-align: center; overflow-x: hidden; }
+  section { max-width: 520px; margin: auto; padding: 56px 20px; }
+  .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 34px; margin: 0; color: #ffc2d1; }
+  h2 { color: #ffd98e; }
+  .flower { font-size: 90px; animation: sway 3s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-12deg) scale(.95); }
+                    to   { transform: rotate(12deg) scale(1.1); } }
+  button { font: inherit; width: 100%; margin: 8px 0; padding: 16px; border: 0;
+           border-radius: 16px; background: #ffc2d1; color: #1f2147; cursor: pointer; }
+  .fact span { display: none; }
+  .fact.open { background: #fff6ee; animation: pop .5s; }
+  .fact.open span { display: block; }
+  .fact.open b { display: none; }
+  @keyframes pop { 50% { transform: scale(1.06); } }
+  .petal { position: fixed; top: -40px; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  #letter { font-size: 20px; min-height: 120px; }
+</style>
 </head>
 <body>
-  <div class="card">
-    <h2>Իմ Python ծրագիրը</h2>
-    <input id="nameInput" type="text" placeholder="Գրիր անունդ (օր.՝ vlad)" />
-    <button onclick="runPython()">Գործարկել Python-ով</button>
-    <p id="result"></p>
-  </div>
 
-  <script>
-    async function runPython() {
-      const name = document.getElementById("nameInput").value;
-      const res = await fetch("/run", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name })
-      });
-      const data = await res.json();
-      document.getElementById("result").textContent = data.output;
-    }
-  </script>
+<section class="hero">
+  <div class="flower">🌷</div>
+  <h1>Մամ ջան ու քույրիկ ջան</h1>
+  <p>Այս փոքրիկ կայքը ձեզ համար եմ պատրաստել։ Թերթեք ներքև 👇</p>
+</section>
+
+<section>
+  <h2>Փաստեր մայրիկների մասին</h2>
+  <button class="fact"><b>Սեղմիր 💗</b><span>Նորածինը ճանաչում է մայրիկի ձայնը, որովհետև լսել է այն դեռ ծնվելուց առաջ։</span></button>
+  <button class="fact"><b>Սեղմիր 💗</b><span>Ծնվելուց մի քանի օր անց երեխան կարող է տարբերել իր մայրիկի բույրը։</span></button>
+  <button class="fact"><b>Սեղմիր 💗</b><span>Երեխայի որոշ բջիջներ կարող են տարիներով մնալ մայրիկի մարմնում։</span></button>
+</section>
+
+<section>
+  <h2>Փաստեր քույրիկների մասին</h2>
+  <button class="fact"><b>Սեղմիր 🌸</b><span>Հարազատ քույրն ու եղբայրը միջինում ունեն մոտ 50% ընդհանուր ԴՆԹ։</span></button>
+  <button class="fact"><b>Սեղմիր 🌸</b><span>Մի հետազոտության համաձայն՝ քույր ունեցող դեռահասներն ավելի քիչ են իրենց միայնակ զգում։</span></button>
+</section>
+
+<section>
+  <h2>Եվ վերջում՝ նամակ</h2>
+  <button id="open">Բացել նամակը 💌</button>
+  <p id="letter"></p>
+</section>
+
+<script>
+  // Այստեղ գրիր քո նամակը
+  const text = "Շնորհակալ եմ, որ կողքիս եք։ Դուք իմ կյանքի ամենաթանկ մարդիկ եք։ Շատ եմ սիրում ձեզ ❤️";
+
+  document.querySelectorAll('.fact').forEach(f => f.onclick = () => f.classList.add('open'));
+
+  function petal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = ['🌸', '💗', '✨'][Math.floor(Math.random() * 3)];
+    p.style.left = Math.random() * 95 + 'vw';
+    p.style.animationDuration = 4 + Math.random() * 4 + 's';
+    document.body.appendChild(p);
+    p.onanimationend = () => p.remove();
+  }
+
+  const btn = document.getElementById('open');
+  btn.onclick = () => {
+    btn.disabled = true;
+    const letters = Array.from(text);
+    let i = 0;
+    const timer = setInterval(() => {
+      document.getElementById('letter').textContent += letters[i++];
+      petal();
+      if (i >= letters.length) clearInterval(timer);
+    }, 80);
+  };
+</script>
 </body>
 </html>
